@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCCA IHRA FINAL EXAM MCQ REVISE</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.5s ease;
+        }
+        /* Custom Dark Theme Styles */
+        .dark-bg {
+            background-color: #121212; /* Deep dark background */
+        }
+        .card-bg {
+            background-color: #1e1e1e; /* Slightly lighter card background */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        .main-text {
+            color: #e0e0e0;
+        }
+        .accent-color {
+            color: #8be9fd; /* Light Cyan/Aqua for accents */
+        }
+        .btn-primary {
+            background-color: #6272a4; /* Subdued purple/blue */
+            color: #f8f8f2;
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .btn-primary:hover {
+            background-color: #8be9fd;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 233, 253, 0.4);
+        }
+        /* State colors */
+        .btn-correct {
+            background-color: #50fa7b !important; /* Green */
+            color: #121212 !important;
+            animation: pulse-correct 0.5s ease;
+        }
+        .btn-incorrect {
+            background-color: #ff5555 !important; /* Red */
+            color: #121212 !important;
+            animation: shake 0.5s ease;
+        }
+        .btn-disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes pulse-correct {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); box-shadow: 0 0 20px #50fa7b; }
+            100% { transform: scale(1); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+
+        .unit-card {
+            transition: all 0.3s ease;
+        }
+        .unit-card:hover {
+            transform: scale(1.03);
+            background-color: #282a36;
+            box-shadow: 0 8px 25px rgba(139, 233, 253, 0.2);
+        }
+
+        /* Responsive Layout for Mobile and Desktop */
+        .grid-units {
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+        @media (min-width: 640px) {
+            .grid-units {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (min-width: 1024px) {
+            .grid-units {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+<body class="dark-bg min-h-screen p-4 sm:p-8 flex justify-center items-start">
+
+    <div id="app-container" class="w-full max-w-4xl main-text fade-in">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <div class="Center"> <img src="Logo.png" sizes="mobile" srcset="Center">
+                <!-- Image Logo for CCCA IHRA FINAL EXAM -->
+                <img src="Logo.png" 
+                     alt="CCCA Logo - Exam Prep" 
+                     class="w-full h-full object-cover p-2"
+                     sizes="640px"
+            
+                     onerror="this.onerror=null; this.src='https://placehold.co/128x128/333333/cccccc?text=Logo+Error';"
+                />
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight accent-color">CCCA IHRA FINAL EXAM MCQ REVISE</h1>
+            <p class="text-lg text-gray-400 mt-2">Prepare for your exam without stress and happily!</p>
+        </header>
+
+        <!-- Dynamic Content Area -->
+        <div id="content-area">
+            <!-- Content will be rendered here (Dashboard, Quiz, or Results) -->
+        </div>
+
+        <!-- Custom Modal for Alerts/Messages (instead of alert()) -->
+        <div id="modal-message" class="fixed inset-0 bg-black bg-opacity-70 z-50 hidden items-center justify-center p-4">
+            <div class="card-bg p-6 rounded-xl w-full max-w-sm text-center transform transition-all scale-100 fade-in">
+                <h3 id="modal-title" class="text-xl font-bold mb-3 accent-color"></h3>
+                <p id="modal-body" class="text-gray-300 mb-6"></p>
+                <button onclick="hideModal()" class="btn-primary w-full py-2 rounded-lg font-semibold shadow-lg">OK, Got It</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 1. QUIZ DATA STRUCTURE (350 Questions extracted from PDF) ---
+        // The structure covers 7 units of 50 questions each, using the unit titles provided
+        // or inferred from the document structure (Q1-Q350).
+        const quizData = {
+            'Unit 01: Introduction to Computers': [
+                { q: "The physical equipment of a computer system, such as the keyboard, monitor, and processor, is collectively referred to as the:", options: ["Software", "Firmware", "Hardware", "Liveware"], answerIndex: 2 },
+                { q: "Which internal component is often called the \"brain\" of the computer and is responsible for executing instructions and calculations?", options: ["RAM", "Central Processing Unit (CPU)", "Hard Disk Drive (HDD)", "Motherboard"], answerIndex: 1 },
+                { q: "What type of memory is volatile, meaning its contents are lost when the computer's power is turned off?", options: ["Read-Only Memory (ROM)", "Solid State Drive (SSD)", "Random Access Memory (RAM)", "Optical Disk"], answerIndex: 2 },
+                { q: "Which of the following devices is solely classified as an Output Device?", options: ["Mouse", "Scanner", "Microphone", "Printer"], answerIndex: 3 },
+                { q: "A Byte is the standard unit of measurement for computer storage and is equal to:", options: ["1 bit", "4 bits", "8 bits", "1024 bits"], answerIndex: 2 },
+                { q: "Which of the following is an example of an Input Device?", options: ["Monitor", "Speakers", "Joy Stick", "Plotter"], answerIndex: 2 },
+                { q: "The two main categories of computer storage are Primary Storage and Secondary Storage. An example of Primary Storage is:", options: ["Hard Disk Drive (HDD)", "Compact Disc (CD)", "Read-Only Memory (ROM)", "USB Flash Drive"], answerIndex: 2 },
+                { q: "Which port is commonly used to connect peripherals such as printers, keyboards, and mice to a computer?", options: ["Parallel Port", "Serial Port", "USB Port", "VGA Port"], answerIndex: 2 },
+                { q: "What is the primary purpose of the Motherboard?", options: ["To store data permanently", "To hold and allow communication between all other components", "To supply power to the system", "To cool the CPU"], answerIndex: 1 },
+                { q: "Which is a characteristic of a Solid State Drive (SSD) compared to a Hard Disk Drive (HDD)?", options: ["Slower data access", "More expensive per gigabyte", "Relies on spinning disks", "Faster access speed and no moving parts"], answerIndex: 3 },
+                { q: "Which unit is equal to 1024 Gigabytes (GB)?", options: ["Megabyte (MB)", "Petabyte (PB)", "Terabyte (TB)", "Kilobyte (KB)"], answerIndex: 2 },
+                { q: "The process of starting or restarting a computer is called:", options: ["Formatting", "Booting", "Hibernation", "Compiling"], answerIndex: 1 },
+                { q: "A computer program that instructs the computer to perform a task is called:", options: ["Hardware", "Firmware", "Software", "Operating System"], answerIndex: 2 },
+                { q: "Which is the smallest unit of data in a computer?", options: ["Bit", "Byte", "Kilobyte", "Megabyte"], answerIndex: 0 },
+                { q: "Which type of computer is designed for use by a single person?", options: ["Supercomputer", "Mainframe", "Personal Computer (PC)", "Server"], answerIndex: 2 },
+                { q: "1 Kilobyte (KB) is equal to:", options: ["1000 Bytes", "1024 Bytes", "1024 Bits", "8 Bits"], answerIndex: 1 },
+                { q: "What is the function of the Arithmetic Logic Unit (ALU) in the CPU?", options: ["To perform arithmetic and logical operations", "To manage system memory", "To control input/output devices", "To store data temporarily"], answerIndex: 0 },
+                { q: "Devices that allow a computer to communicate with the outside world are called:", options: ["Internal Devices", "Input/Output Devices", "Processing Devices", "Storage Devices"], answerIndex: 1 },
+                { q: "A graphic tablet is an example of an:", options: ["Input Device", "Output Device", "Storage Device", "Processing Device"], answerIndex: 0 },
+                { q: "The speed of a processor is typically measured in:", options: ["Megabytes (MB)", "Kilobytes (KB)", "Meters per second (m/s)", "Gigahertz (GHz)"], answerIndex: 3 },
+                { q: "What does BIOS stand for?", options: ["Basic Input/Output Software", "Binary Internal Operating System", "Basic Input/Output System", "Buffer Input/Output State"], answerIndex: 2 },
+                { q: "Which storage medium uses laser technology to read and write data?", options: ["Hard Disk Drive (HDD)", "Optical Disc (CD/DVD)", "Solid State Drive (SSD)", "RAM"], answerIndex: 1 },
+                { q: "The standard arrangement of keys on a keyboard is referred to as:", options: ["AZERTY", "DVORAK", "JCUKEN", "QWERTY"], answerIndex: 3 },
+                { q: "Which is a type of non-volatile memory that stores firmware?", options: ["ROM", "Cache", "RAM", "Virtual Memory"], answerIndex: 0 },
+                { q: "The term 'peripheral device' refers to:", options: ["The main memory of the computer", "Any external device connected to the computer", "The Central Processing Unit", "The computer's power supply"], answerIndex: 1 },
+                { q: "Which computer language consists only of 0s and 1s?", options: ["High-Level Language", "Assembly Language", "Source Code", "Machine Language"], answerIndex: 3 },
+                { q: "What is the primary role of a System Bus?", options: ["To transfer data between computer components", "To manage network connectivity", "To provide a user interface", "To store permanent data"], answerIndex: 0 },
+                { q: "Which component controls and coordinates the operations of the computer?", options: ["ALU", "Control Unit", "Registers", "Cache"], answerIndex: 1 },
+                { q: "An example of an pointing device is a:", options: ["Scanner", "Plotter", "Trackball", "Speaker"], answerIndex: 2 },
+                { q: "Which is NOT an example of secondary storage?", options: ["HDD", "SSD", "CD-ROM", "RAM"], answerIndex: 3 },
+                { q: "The capacity of a Dual-Layer DVD is approximately:", options: ["4.7 GB", "9.4 GB", "8.5 GB", "17 GB"], answerIndex: 2 },
+                { q: "The term 'Pixel' is most relevant to which device?", options: ["Monitor", "Keyboard", "Mouse", "Printer"], answerIndex: 0 },
+                { q: "What is the decimal equivalent of the binary number 1011?", options: ["9", "11", "13", "15"], answerIndex: 1 },
+                { q: "Which is the primary circuit board in a desktop computer?", options: ["Video Card", "Sound Card", "Network Card", "Motherboard"], answerIndex: 3 },
+                { q: "The standard connector for a wired network connection is:", options: ["HDMI", "VGA", "RJ-45", "USB Type-C"], answerIndex: 2 },
+                { q: "What is the maximum number of distinct values that can be represented by 2 bits?", options: ["2", "4", "8", "16"], answerIndex: 1 },
+                { q: "Which software translates source code into machine code line by line?", options: ["Compiler", "Assembler", "Interpreter", "Loader"], answerIndex: 2 },
+                { q: "What is the characteristic of CISC architecture?", options: ["Complex Instruction Set", "Reduced Instruction Set", "Very Long Instruction Word", "Strictly Pipelined"], answerIndex: 0 },
+                { q: "Which port transmits video signals only?", options: ["USB", "Ethernet", "Audio Jack", "VGA"], answerIndex: 3 },
+                { q: "The smallest element on a display screen is:", options: ["Dot", "Point", "Pixel", "Unit"], answerIndex: 2 },
+                { q: "Which is the fastest type of memory used by the CPU?", options: ["RAM", "Cache Memory", "HDD", "Virtual Memory"], answerIndex: 1 },
+                { q: "What is the process of loading the operating system into memory called?", options: ["Booting", "Swapping", "Paging", "Indexing"], answerIndex: 0 },
+                { q: "Which is a parallel port connector?", options: ["DVI", "FireWire", "Centronics", "Thunderbolt"], answerIndex: 2 },
+                { q: "The term 'Latency' in storage refers to:", options: ["Data transfer rate", "Storage capacity", "Time to locate data", "The delay before data transfer begins"], answerIndex: 3 },
+                { q: "Which is NOT an advantage of using a laptop over a desktop?", options: ["Cheaper to upgrade components", "Portability", "Lower power consumption", "Built-in battery backup"], answerIndex: 0 },
+                { q: "What is the main characteristic of a server computer?", options: ["Designed for single-user tasks", "Designed to manage network resources and provide services", "Focuses primarily on graphics processing", "Uses only volatile memory"], answerIndex: 1 },
+                { q: "Which is a digital input device that reads documents?", options: ["Plotter", "Printer", "Scanner", "Monitor"], answerIndex: 2 },
+                { q: "What is the hexadecimal equivalent of the decimal number 255?", options: ["FA", "EF", "F0", "FF"], answerIndex: 3 },
+                { q: "A barcode reader is an example of an:", options: ["Input Device", "Output Device", "Storage Device", "Processing Unit"], answerIndex: 0 },
+                { q: "The acronym CPU stands for:", options: ["Computer Program Utility", "Central Power Unit", "Central Processing Unit", "Core Program Unit"], answerIndex: 2 }
+            ],
+            'Unit 02: Operating Systems and Software': [
+                { q: "What is the primary function of an Operating System (OS)?", options: ["Running antivirus checks", "Managing network connections only", "Creating documents", "Managing hardware and software resources"], answerIndex: 3 },
+                { q: "Which is an example of application software?", options: ["Windows 10", "Microsoft Excel", "Linux Kernel", "BIOS"], answerIndex: 1 },
+                { q: "The process of allocating and deallocating memory space for programs is called:", options: ["Memory Management", "File Management", "Process Scheduling", "I/O Control"], answerIndex: 0 },
+                { q: "What does GUI stand for?", options: ["General User Instruction", "Global Unique Identifier", "Graphical User Interface", "Gateway Utility Interface"], answerIndex: 2 },
+                { q: "Which operating system is primarily open-source?", options: ["macOS", "Linux", "Windows", "iOS"], answerIndex: 1 },
+                { q: "The smallest executable file that runs a computer program is called a:", options: ["Process", "Thread", "Kernel", "Driver"], answerIndex: 0 },
+                { q: "Which is NOT a type of utility software?", options: ["Disk Cleaner", "Antivirus Software", "File Compression Tool", "Web Browser"], answerIndex: 3 },
+                { q: "A program that helps detect and remove malicious software is called:", options: ["Compiler", "Debugger", "Antivirus Software", "Spreadsheet"], answerIndex: 2 },
+                { q: "What is 'Swapping' in the context of virtual memory?", options: ["Copying data within RAM", "Moving data between RAM and the Hard Disk", "Replacing the CPU", "Changing the user interface"], answerIndex: 1 },
+                { q: "Which command-line interface OS is widely known for its simplicity and robustness?", options: ["MS-DOS", "Android", "macOS", "Windows Server"], answerIndex: 0 },
+                { q: "What is the term for running multiple programs at the same time?", options: ["Single-tasking", "Multiprocessing", "Batch processing", "Multitasking"], answerIndex: 3 },
+                { q: "Which component of the OS manages the file storage structure?", options: ["Process Manager", "Memory Manager", "File Manager", "Scheduler"], answerIndex: 2 },
+                { q: "A license that allows software to be freely used, modified, and shared is called:", options: ["Proprietary License", "Open Source License", "Shareware", "Freeware"], answerIndex: 1 },
+                { q: "Which is an example of a system software?", options: ["Word Processor", "Game", "Photo Editor", "Device Driver"], answerIndex: 3 },
+                { q: "What does 'Kernel' refer to in an operating system?", options: ["The core component that manages system resources", "The user interface", "A type of application software", "The boot loader"], answerIndex: 0 },
+                { q: "The primary benefit of using a file compression utility is:", options: ["Increasing file security", "Making files faster to open", "Reducing file size for storage and transfer", "Encrypting file contents"], answerIndex: 2 },
+                { q: "Which software is used to bridge the communication gap between hardware and OS?", options: ["Utility Software", "Device Driver", "Application Software", "Compiler"], answerIndex: 1 },
+                { q: "What is 'Time-sharing' in an OS?", options: ["Running only one program on a timer", "Managing system time", "Allowing multiple tasks to share one resource", "Allowing multiple users to use the same computer simultaneously"], answerIndex: 3 },
+                { q: "Which is a proprietary operating system developed by Apple?", options: ["macOS", "Linux", "Android", "Chrome OS"], answerIndex: 0 },
+                { q: "The technique where the OS loads parts of a program into memory as needed is:", options: ["Scheduling", "Thrashing", "Paging", "Swapping"], answerIndex: 2 },
+                { q: "What is the purpose of Disk Defragmenter?", options: ["To delete temporary files", "To reorganize fragmented files on the hard disk", "To check disk for errors", "To format the disk"], answerIndex: 1 },
+                { q: "Which is NOT a function of the OS?", options: ["File Management", "Process Management", "I/O Management", "Writing Application Code"], answerIndex: 3 },
+                { q: "The term 'Boot Sector' refers to:", options: ["The section of the disk containing the OS loading program", "The area of the disk reserved for data backup", "The partition used for application installation", "The part of the disk used for virtual memory"], answerIndex: 0 },
+                { q: "Which type of software is designed to perform a specific task for the user?", options: ["System Software", "Utility Software", "Application Software", "Firmware"], answerIndex: 2 },
+                { q: "What is the process called when an OS handles sudden interruptions from hardware or software?", options: ["Scheduling", "Interrupt Handling", "Buffering", "Polling"], answerIndex: 1 },
+                { q: "Which of the following is an OS for mobile devices?", options: ["UNIX", "DOS", "Windows Server", "Android"], answerIndex: 3 },
+                { q: "A set of instructions that perform specific tasks is called a:", options: ["Program", "Hardware", "Operating System", "Driver"], answerIndex: 0 },
+                { q: "Which is an example of network utility software?", options: ["Disk Cleanup", "Defragmenter", "Ping", "Calculator"], answerIndex: 2 },
+                { q: "What is the main drawback of proprietary software?", options: ["Very slow performance", "Limited ability to modify the source code", "Requires constant internet connection", "Only available on Apple devices"], answerIndex: 1 },
+                { q: "Which OS is known for its ability to run on many different hardware architectures?", options: ["Windows", "macOS", "iOS", "Linux"], answerIndex: 3 },
+                { q: "What is the term for an OS that runs applications only when an event occurs?", options: ["Batch OS", "Real-Time OS", "Distributed OS", "Multiprogramming OS"], answerIndex: 1 },
+                { q: "Which is an advantage of a GUI over a CLI (Command Line Interface)?", options: ["Easier to learn and use", "Faster execution of commands", "Requires less memory", "Better for scripting complex tasks"], answerIndex: 0 },
+                { q: "Software that is distributed free of charge, but users are encouraged to pay is:", options: ["Freeware", "Public Domain", "Shareware", "Open Source"], answerIndex: 2 },
+                { q: "The OS module responsible for managing concurrent program execution is:", options: ["File Manager", "Scheduler", "I/O Manager", "Memory Manager"], answerIndex: 1 },
+                { q: "Which file system is commonly used by Windows OS?", options: ["FAT32", "ext4", "HFS+", "NTFS"], answerIndex: 3 },
+                { q: "What is the main purpose of a Compiler?", options: ["Executing machine code", "Managing system resources", "Translating an entire program's source code into machine code at once", "Interpreting code line by line"], answerIndex: 2 },
+                { q: "Which operating mode allows programs to access all system resources?", options: ["Kernel Mode", "User Mode", "Safe Mode", "Protected Mode"], answerIndex: 0 },
+                { q: "The term 'System Call' refers to:", options: ["A hardware fault notification", "A request made by a program to the OS kernel", "An internal OS process", "A software installation wizard"], answerIndex: 1 },
+                { q: "Which type of software is pre-installed on hardware (like BIOS)?", options: ["Application Software", "Utility Software", "Operating System", "Firmware"], answerIndex: 3 },
+                { q: "What is the primary purpose of a firewall utility?", options: ["To delete temporary files", "To optimize disk speed", "To monitor and control incoming/outgoing network traffic", "To compress files"], answerIndex: 2 },
+                { q: "Which OS feature allows a system to use hard disk space as if it were RAM?", options: ["Virtual Memory", "Cache Memory", "Pipelining", "Multithreading"], answerIndex: 0 },
+                { q: "Which of these is a mobile OS?", options: ["Windows", "iOS", "Linux", "UNIX"], answerIndex: 1 },
+                { q: "The basic set of commands that an OS recognizes is called the:", options: ["API", "Kernel", "Registry", "Shell"], answerIndex: 3 },
+                { q: "What is 'Fragmentation' in disk management?", options: ["Dividing a disk into partitions", "Files being stored in non-contiguous blocks on the disk", "Creating a file system", "Deleting large files"], answerIndex: 1 },
+                { q: "Which is an example of an integrated development environment (IDE)?", options: ["Visual Studio", "Notepad", "Paint", "Calculator"], answerIndex: 0 },
+                { q: "What is the main advantage of a single-user OS?", options: ["Simplicity and fewer security overheads", "Supports unlimited parallel processing", "Better resource utilization in large networks", "Guaranteed real-time performance"], answerIndex: 1 },
+                { q: "Which protocol is commonly used by file transfer utilities?", options: ["HTTP", "IMAP", "SMTP", "FTP"], answerIndex: 3 },
+                { q: "The component of a file that stores its metadata (size, date, type) is:", options: ["Data Block", "File Header", "Directory", "File Content"], answerIndex: 2 },
+                { q: "Which OS is dominant in the desktop market?", options: ["Windows", "macOS", "Linux", "Chrome OS"], answerIndex: 0 },
+                { q: "The term 'System Software' includes:", options: ["Video Games and Browsers", "Operating Systems and Utility Programs", "Word Processors and Spreadsheets", "All software on a computer"], answerIndex: 1 }
+            ],
+            'Unit 03: Word Processing and Documentation': [
+                { q: "In Microsoft Word, the feature used to create professional-quality documents like letters, reports, and resumes is:", options: ["Data Analysis", "Presentation", "Word Processing", "Image Editing"], answerIndex: 2 },
+                { q: "Which ribbon tab contains the options for changing font, size, and applying bold or italic formatting?", options: ["Insert", "Home", "Layout", "References"], answerIndex: 1 },
+                { q: "What is the shortcut key combination to select the entire document content?", options: ["Ctrl + E", "Ctrl + S", "Ctrl + X", "Ctrl + A"], answerIndex: 3 },
+                { q: "The function used to find a specific word or phrase in a document is:", options: ["Find", "Replace", "Go To", "Search"], answerIndex: 0 },
+                { q: "Which view in MS Word shows the document as it will look when printed?", options: ["Draft View", "Outline View", "Print Layout", "Web Layout"], answerIndex: 2 },
+                { q: "What is the purpose of the 'Margins' setting?", options: ["To define the page orientation", "To set the space between the text and the edge of the page", "To change the paper size", "To apply a background color"], answerIndex: 1 },
+                { q: "The vertical flashing line that indicates where the next character will be typed is called the:", options: ["Scroll Bar", "Cursor", "Pointer", "Insertion Point"], answerIndex: 3 },
+                { q: "Which feature automatically corrects common spelling and capitalization errors as you type?", options: ["AutoCorrect", "Thesaurus", "Spell Check", "Grammar Check"], answerIndex: 0 },
+                { q: "What is 'Mail Merge' used for?", options: ["Combining multiple documents into one", "Creating complex formulas", "Creating multiple documents with personalized content", "Sending emails to a single recipient"], answerIndex: 2 },
+                { q: "A sequence of characters that form a distinct unit of meaning is called a:", options: ["Sentence", "Word", "Paragraph", "Section"], answerIndex: 1 },
+                { q: "Which extension is commonly used for MS Word document files?", options: [".xlsx", ".pptx", ".docx", ".pdf"], answerIndex: 2 },
+                { q: "To quickly duplicate selected text, you should use the shortcut key:", options: ["Ctrl + C", "Ctrl + X", "Ctrl + V", "Ctrl + D"], answerIndex: 3 },
+                { q: "What is the shortcut key to undo the last action?", options: ["Ctrl + Z", "Ctrl + Y", "Ctrl + U", "Ctrl + R"], answerIndex: 0 },
+                { q: "The document orientation where the height is greater than the width is called:", options: ["Landscape", "Portrait", "Horizontal", "Vertical"], answerIndex: 1 },
+                { q: "Which formatting option allows you to apply a pre-defined set of formatting characteristics to text?", options: ["Themes", "Formatting Markups", "Styles", "Templates"], answerIndex: 2 },
+                { q: "What is a 'Header' in a document?", options: ["Text that appears at the top of every page", "The first paragraph of the document", "The main title of the document", "A note at the end of the document"], answerIndex: 0 },
+                { q: "The feature that checks the spelling and grammar in a document is:", options: ["AutoCorrect", "Thesaurus", "Review Pane", "Proofing Tools"], answerIndex: 3 },
+                { q: "What is the shortcut key for opening the 'Print' dialog box?", options: ["Ctrl + S", "Ctrl + P", "Ctrl + O", "Ctrl + N"], answerIndex: 1 },
+                { q: "Which tool is used to quickly apply the formatting of one section of text to another?", options: ["Style Picker", "Clipboard", "Format Painter", "Thesaurus"], answerIndex: 2 },
+                { q: "To insert a page number, you would typically use the:", options: ["Home Tab", "Review Tab", "Layout Tab", "Insert Tab"], answerIndex: 3 },
+                { q: "What is the default alignment for paragraphs in MS Word?", options: ["Left", "Right", "Center", "Justify"], answerIndex: 0 },
+                { q: "Which feature can be used to convert text into a table structure?", options: ["Insert Table", "Draw Table", "Convert Text to Table", "Table AutoFormat"], answerIndex: 2 },
+                { q: "The process of breaking a continuous flow of text into separate lines is:", options: ["Justification", "Line Wrapping", "Pagination", "Hyphenation"], answerIndex: 1 },
+                { q: "What is the minimum number of rows and columns a table can have in Word?", options: ["1 Row and 1 Column", "2 Rows and 2 Columns", "1 Row and 2 Columns", "2 Rows and 1 Column"], answerIndex: 0 },
+                { q: "Which tab is primarily used for inserting images, charts, and shapes?", options: ["Home", "Review", "Layout", "Insert"], answerIndex: 3 },
+                { q: "The effect that places a line through the middle of the text is called:", options: ["Underline", "Superscript", "Strikethrough", "Subscript"], answerIndex: 2 },
+                { q: "What is the function of the 'Thesaurus' tool?", options: ["To check grammar", "To find synonyms and antonyms", "To translate languages", "To summarize text"], answerIndex: 1 },
+                { q: "Which of these is a non-printing character used to start the next line?", options: ["Space", "Tab", "Soft Break", "Paragraph Mark"], answerIndex: 3 },
+                { q: "Which feature is used to highlight important points in a document?", options: ["Text Highlight Color", "Shading", "Font Color", "Borders"], answerIndex: 0 },
+                { q: "A 'Footnote' appears at the:", options: ["Top of the page", "End of the document", "Bottom of the page", "Next to the cited text"], answerIndex: 2 },
+                { q: "What is the shortcut key to apply Bold formatting?", options: ["Ctrl + U", "Ctrl + B", "Ctrl + I", "Ctrl + E"], answerIndex: 1 },
+                { q: "Which tab is used to change the page size and orientation?", options: ["Home", "Insert", "Design", "Layout"], answerIndex: 3 },
+                { q: "What is a 'Template' in word processing?", options: ["A pre-designed document structure", "A style of font", "A tool for checking spelling", "A type of table"], answerIndex: 0 },
+                { q: "The process of adjusting the horizontal space between characters is called:", options: ["Leading", "Tracking", "Kerning", "Spacing"], answerIndex: 2 },
+                { q: "Which symbol indicates the end of a section in a document?", options: ["Page Break", "Section Break", "Column Break", "Line Break"], answerIndex: 1 },
+                { q: "What is the default font used in recent versions of MS Word?", options: ["Times New Roman", "Arial", "Calibri", "Courier New"], answerIndex: 2 },
+                { q: "To create a numbered list, you should use the:", options: ["Numbering tool", "Bullets tool", "Indentation tool", "Outline tool"], answerIndex: 0 },
+                { q: "Which keyboard shortcut opens the 'Replace' dialog box?", options: ["Ctrl + F", "Ctrl + G", "Ctrl + J", "Ctrl + H"], answerIndex: 3 },
+                { q: "The term for text that is indented on both the left and right margins is:", options: ["Drop Cap", "Block Quote", "Justified Text", "Hanging Indent"], answerIndex: 1 },
+                { q: "Which feature is used to track changes made by multiple reviewers?", options: ["Comments", "Review Pane", "Compare Documents", "Track Changes"], answerIndex: 3 },
+                { q: "What is the shortcut key for copying selected text?", options: ["Ctrl + C", "Ctrl + X", "Ctrl + V", "Ctrl + D"], answerIndex: 0 },
+                { q: "Which file format preserves the document formatting across different operating systems?", options: [".docx", ".rtf", ".txt", ".pdf"], answerIndex: 3 },
+                { q: "The spacing between lines of text in a paragraph is called:", options: ["Character Spacing", "Line Spacing", "Paragraph Spacing", "Indentation"], answerIndex: 1 },
+                { q: "What is the shortcut key to move the cursor to the beginning of the document?", options: ["Ctrl + End", "Home", "Ctrl + Home", "Page Up"], answerIndex: 2 },
+                { q: "Which tab contains the option to insert a 'Table of Contents'?", options: ["References", "Insert", "Review", "View"], answerIndex: 0 },
+                { q: "The process of dividing a page into multiple printable areas is:", options: ["Sections", "Breaks", "Indents", "Columns"], answerIndex: 3 },
+                { q: "What is the default line spacing in MS Word?", options: ["Double", "Single", "1.5 lines", "Exactly 12 pt"], answerIndex: 1 },
+                { q: "Which feature is used to protect a document from unauthorized editing?", options: ["Save As", "Password Protect", "Restrict Editing", "Encrypt File"], answerIndex: 2 },
+                { q: "What is the key used to move to the next cell in a table?", options: ["Tab", "Enter", "Shift", "Alt"], answerIndex: 0 },
+                { q: "The 'Watermark' feature is found under which tab?", options: ["Insert", "Layout", "Review", "Design"], answerIndex: 3 }
+            ],
+            'Unit 04: Spreadsheet Management (Excel)': [
+                { q: "In Microsoft Excel, the intersection of a row and a column is called a:", options: ["Workbook", "Cell", "Worksheet", "Range"], answerIndex: 1 },
+                { q: "Which symbol must all formulas begin with in an Excel cell?", options: ["=", "+", "@", "#"], answerIndex: 0 },
+                { q: "The default name of a newly opened Excel workbook is:", options: ["Sheet1", "ExcelBook", "Book1", "Data"], answerIndex: 2 },
+                { q: "What is a 'Range' in Excel?", options: ["A single cell", "A non-contiguous group of cells", "A single row or column", "A group of contiguous cells"], answerIndex: 3 },
+                { q: "Which function is used to calculate the average of a range of numbers?", options: ["TOTAL()", "AVERAGE()", "MEAN()", "SUM()"], answerIndex: 1 },
+                { q: "To make a cell reference absolute (not changing when copied), you use the symbol:", options: ["$", "#", "@", "%"], answerIndex: 0 },
+                { q: "Which tab contains the option to insert charts and pivot tables?", options: ["Home", "Data", "Insert", "Review"], answerIndex: 2 },
+                { q: "The process of arranging data in a specific order (ascending or descending) is called:", options: ["Filtering", "Grouping", "Analyzing", "Sorting"], answerIndex: 3 },
+                { q: "What is the shortcut key to enter the current date into a cell?", options: ["Ctrl + Shift + :", "Ctrl + ;", "Ctrl + D", "Alt + D"], answerIndex: 1 },
+                { q: "Which formula is used to add all the numbers in a range from A1 to A10?", options: ["=SUM(A1:A10)", "=ADD(A1, A10)", "=TOTAL(A1-A10)", "=A1+A2+...+A10"], answerIndex: 0 },
+                { q: "What does the error #DIV/0! mean?", options: ["Cell reference is invalid", "The formula result is too large", "The formula is attempting to divide by zero", "The data type is wrong"], answerIndex: 2 },
+                { q: "A pre-designed worksheet with specific formatting and formulas is called a:", options: ["Template", "Macro", "Function", "View"], answerIndex: 0 },
+                { q: "Which is a feature used to display only the data that meets certain criteria?", options: ["Sort", "Filter", "Goal Seek", "Data Validation"], answerIndex: 1 },
+                { q: "The feature that automatically fills in values based on the pattern in adjacent cells is:", options: ["AutoFill", "AutoCorrect", "Flash Fill", "AutoSum"], answerIndex: 0 },
+                { q: "What is the highest row number in a modern Excel worksheet?", options: ["65,536", "1,000,000", "1,048,576", "16,384"], answerIndex: 2 },
+                { q: "Which function is used to count the number of cells that contain numbers in a range?", options: ["COUNTIF()", "COUNT()", "COUNTA()", "COUNTNUM()"], answerIndex: 1 },
+                { q: "To move the cursor one cell to the left, you press:", options: ["Enter", "Ctrl + Left Arrow", "Tab", "Shift + Tab"], answerIndex: 3 },
+                { q: "What is the purpose of 'Conditional Formatting'?", options: ["To automatically apply formatting to cells based on their values", "To encrypt the cell contents", "To prevent users from changing cell values", "To merge cells based on conditions"], answerIndex: 0 },
+                { q: "Which data type in Excel is used for calculations?", options: ["Text", "Date", "Numeric", "Boolean"], answerIndex: 2 },
+                { q: "The process of combining multiple cells into one is called:", options: ["Grouping", "Splitting", "Linking", "Merge Cells"], answerIndex: 3 },
+                { q: "Which function returns the current date and time?", options: ["DATE()", "NOW()", "TIME()", "TODAY()"], answerIndex: 1 },
+                { q: "What does 'Wrap Text' do to content in a cell?", options: ["Displays long text in multiple lines within the cell", "Hides the text that overflows the cell", "Automatically resizes the font to fit the cell", "Moves the text to the next cell"], answerIndex: 0 },
+                { q: "Which chart type is best for showing proportions of a whole?", options: ["Bar Chart", "Line Chart", "Pie Chart", "Scatter Plot"], answerIndex: 2 },
+                { q: "A cell reference that changes when a formula is copied to another cell is:", options: ["Absolute Reference", "Mixed Reference", "3D Reference", "Relative Reference"], answerIndex: 3 },
+                { q: "What is the formula to check if the value in cell A1 is greater than 10?", options: ["=IF(A1>10, TRUE, FALSE)", "=CHECK(A1>10)", "=VALIDATE(A1, >10)", "=COMPARE(A1, 10)"], answerIndex: 0 },
+                { q: "The tool used to identify the source of a value or error in a formula is:", options: ["Error Checking", "Watch Window", "Formula Auditing", "Trace Precedents"], answerIndex: 2 },
+                { q: "Which is the primary way to define the layout and content of a printout?", options: ["Page Setup", "Print Preview", "View Tab", "Format Cells"], answerIndex: 0 },
+                { q: "The extension for an Excel macro-enabled workbook is:", options: [".xlsx", ".xlst", ".xlsb", ".xlsm"], answerIndex: 3 },
+                { q: "What is a 'Sparkline'?", options: ["A large chart on a separate sheet", "A small chart placed within a single cell", "A visual effect for data bars", "A type of data series"], answerIndex: 1 },
+                { q: "Which function is used to convert a text string to all uppercase letters?", options: ["LOWER()", "PROPER()", "UPPER()", "CAPITALIZE()"], answerIndex: 2 },
+                { q: "What is the maximum number of worksheets in a new Excel workbook (default)?", options: ["1", "3", "5", "Unlimited"], answerIndex: 0 },
+                { q: "Which tool is used to find the input value needed to achieve a desired formula result?", options: ["Solver", "Scenario Manager", "Data Tables", "Goal Seek"], answerIndex: 3 },
+                { q: "The term 'Pivot Table' refers to:", options: ["A table that stores all formulas", "A tool used to summarize and analyze large datasets", "A special type of chart", "A predefined table template"], answerIndex: 1 },
+                { q: "What is the purpose of the 'Freeze Panes' feature?", options: ["To prevent cell data from being edited", "To hide selected cells temporarily", "To keep rows or columns visible while scrolling", "To lock the worksheet structure"], answerIndex: 2 },
+                { q: "Which error indicates that Excel cannot find a name that is defined in the formula?", options: ["#NAME?", "#REF!", "#VALUE!", "#N/A"], answerIndex: 0 },
+                { q: "The shortcut key to open the 'Format Cells' dialog box is:", options: ["Ctrl + F", "Ctrl + B", "Ctrl + I", "Ctrl + 1"], answerIndex: 3 },
+                { q: "Which feature prevents certain cells from being modified?", options: ["Hide Cells", "Protect Sheet", "Data Validation", "Lock Formula"], answerIndex: 1 },
+                { q: "What does the function COUNTBLANK(Range) do?", options: ["Counts cells with spaces", "Counts cells with zeros", "Counts empty cells in a range", "Counts cells with non-numeric data"], answerIndex: 2 },
+                { q: "The name box displays the:", options: ["Address of the active cell", "Name of the workbook", "Name of the formula used", "List of all defined names"], answerIndex: 0 },
+                { q: "Which chart type is best for showing trends over time?", options: ["Bar Chart", "Pie Chart", "Doughnut Chart", "Line Chart"], answerIndex: 3 },
+                { q: "What is the primary purpose of the 'Data Validation' feature?", options: ["To analyze the correctness of data", "To restrict the type or range of data that can be entered into a cell", "To ensure data is formatted correctly", "To automatically correct spelling errors"], answerIndex: 1 },
+                { q: "Which formula calculates the number of characters in a text string in cell A1?", options: ["=COUNT(A1)", "=CHAR(A1)", "=LEN(A1)", "=TEXT(A1)"], answerIndex: 2 },
+                { q: "What is the shortcut key to insert a new worksheet?", options: ["Shift + F11", "Ctrl + N", "Alt + W", "Ctrl + Shift + I"], answerIndex: 0 },
+                { q: "The ability to link data between different worksheets or workbooks is called:", options: ["External Referencing", "Cell Linking", "Dynamic Linking", "3D Reference"], answerIndex: 3 },
+                { q: "Which function is used to round a number down to the nearest integer?", options: ["ROUNDDOWN()", "INT()", "TRUNC()", "FLOOR()"], answerIndex: 1 },
+                { q: "What is the term for a named formula or constant value stored in the workbook?", options: ["Cell Name", "Range Label", "Defined Name", "Function Alias"], answerIndex: 2 },
+                { q: "Which feature converts rows of data into columns, and vice versa?", options: ["Transpose", "Switch", "Rotate", "Pivot"], answerIndex: 0 },
+                { q: "The primary benefit of using a spreadsheet is:", options: ["Document creation", "Advanced image editing", "Web browsing", "Automated calculations and data analysis"], answerIndex: 3 },
+                { q: "What is a 'Macro' in Excel?", options: ["A complex function definition", "A set of recorded actions or code to automate tasks", "A type of data validation rule", "A large database file"], answerIndex: 1 },
+                { q: "The 'Quick Access Toolbar' is located:", options: ["At the bottom of the screen", "On the right side of the sheet", "Above the Ribbon", "Below the formula bar"], answerIndex: 2 }
+            ],
+            'Unit 05: Internet and Web Technologies': [
+                { q: "What does HTML stand for?", options: ["High Tech Modern Language", "Home Tool Management Language", "Hyper Text Markup Language", "Hyperlink and Text Management Link"], answerIndex: 2 },
+                { q: "The term 'URL' stands for:", options: ["Uniform Resource Locator", "Universal Remote Link", "United Resource Library", "Unique Read Location"], answerIndex: 0 },
+                { q: "Which protocol is used to transfer files between client and server?", options: ["HTTP", "FTP", "SMTP", "POP3"], answerIndex: 1 },
+                { q: "What is the primary function of a Web Browser?", options: ["To store web pages", "To encrypt network traffic", "To manage network connections", "To interpret HTML and display web pages"], answerIndex: 3 },
+                { q: "The unique numerical label assigned to every device participating in a computer network is called:", options: ["MAC Address", "Domain Name", "IP Address", "Port Number"], answerIndex: 2 },
+                { q: "What does the 'S' in HTTPS stand for?", options: ["Secure", "Server", "Standard", "Service"], answerIndex: 0 },
+                { q: "Which is a commonly used search engine?", options: ["Firefox", "Google", "Facebook", "Amazon"], answerIndex: 1 },
+                { q: "What is a 'Cookie' in web technology?", options: ["A type of browser virus", "A large database file", "A hidden web link", "A small piece of data stored on the user's computer by the website"], answerIndex: 3 },
+                { q: "Which language is primarily used for adding interactivity and dynamic behavior to web pages?", options: ["HTML", "CSS", "JavaScript", "Python"], answerIndex: 2 },
+                { q: "The worldwide public web of interconnected computer networks is called the:", options: ["Internet", "Intranet", "Extranet", "LAN"], answerIndex: 0 },
+                { q: "What does DNS stand for?", options: ["Data Network Service", "Domain Name System", "Digital Navigation Software", "Dynamic Network Service"], answerIndex: 1 },
+                { q: "Which tag is used to define a hyperlink in HTML?", options: ["<link>", "<href>", "<nav>", "<a>"], answerIndex: 3 },
+                { q: "The term 'WWW' stands for:", options: ["Web Wide World", "Wide Web World", "World Wide Web", "Wireless Web World"], answerIndex: 2 },
+                { q: "What is 'Bandwidth' in networking?", options: ["The maximum rate of data transfer across a given path", "The physical length of the network cable", "The number of devices connected to a network", "The security level of a network"], answerIndex: 0 },
+                { q: "Which protocol is used to send emails?", options: ["POP3", "SMTP", "IMAP", "HTTP"], answerIndex: 1 },
+                { q: "What is a 'Web Server'?", options: ["A program used to view websites", "A type of network cable", "A security guard for the Internet", "A computer that stores web content and delivers it to clients"], answerIndex: 3 },
+                { q: "Which is used for styling and layout of web pages?", options: ["HTML", "JavaScript", "CSS", "PHP"], answerIndex: 2 },
+                { q: "The process of converting domain names into IP addresses is the job of:", options: ["DNS Server", "Web Server", "Router", "Firewall"], answerIndex: 0 },
+                { q: "What is the term for a collection of interconnected web pages?", options: ["Web Address", "Website", "Web Link", "Web Browser"], answerIndex: 1 },
+                { q: "Which is an example of a Top-Level Domain (TLD)?", options: [".web", ".home", ".netw", ".org"], answerIndex: 3 },
+                { q: "What is 'VoIP' used for?", options: ["Transferring large files", "Secure browsing", "Conducting voice calls over the Internet", "Sending bulk emails"], answerIndex: 2 },
+                { q: "The primary file format for images on the web that supports transparency is:", options: ["PNG", "JPEG", "GIF", "BMP"], answerIndex: 0 },
+                { q: "Which type of network covers a small geographical area like an office building?", options: ["MAN", "LAN", "WAN", "GAN"], answerIndex: 1 },
+                { q: "What is a 'Firewall' in the context of networking?", options: ["A piece of hardware that boosts signals", "A software for file compression", "A program that tracks user activity", "A security system that monitors and controls network traffic"], answerIndex: 3 },
+                { q: "Which protocol is typically used to retrieve emails from a server?", options: ["SMTP", "FTP", "POP3", "IMAP"], answerIndex: 2 },
+                { q: "The technique of sending unsolicited bulk emails is known as:", options: ["Spamming", "Phishing", "Hacking", "Spoofing"], answerIndex: 0 },
+                { q: "What is 'Cloud Computing'?", options: ["Storing data locally", "Delivering computing services over the Internet", "Using a private local network", "Processing data on a supercomputer"], answerIndex: 1 },
+                { q: "Which device connects multiple network segments and forwards data based on MAC addresses?", options: ["Router", "Repeater", "Hub", "Switch"], answerIndex: 3 },
+                { q: "The process of compressing and transmitting video and audio over the Internet is:", options: ["Downloading", "Caching", "Streaming", "Uploading"], answerIndex: 2 },
+                { q: "Which web language is used for server-side scripting?", options: ["PHP", "HTML", "CSS", "JavaScript (Client-side)"], answerIndex: 0 },
+                { q: "What is the main purpose of a 'Router'?", options: ["To connect devices within a single network", "To connect different networks and forward data packets", "To prevent malware attacks", "To amplify network signals"], answerIndex: 1 },
+                { q: "Which is an example of a micro-blogging service?", options: ["Wikipedia", "Gmail", "LinkedIn", "Twitter"], answerIndex: 3 },
+                { q: "The term 'Client-Side Scripting' refers to code executed by the:", options: ["Web Server", "Router", "Web Browser", "Operating System"], answerIndex: 2 },
+                { q: "What is a 'Worm' in computer terms?", options: ["A self-replicating malicious program", "A type of firewall", "An antivirus program", "A security protocol"], answerIndex: 0 },
+                { q: "The protocol used for exchanging information on the WWW is:", options: ["FTP", "HTTP", "TCP", "UDP"], answerIndex: 1 },
+                { q: "Which network topology connects all devices to a single central cable?", options: ["Star", "Ring", "Mesh", "Bus"], answerIndex: 3 },
+                { q: "What is the maximum length of an IPv4 address (in bits)?", options: ["16", "64", "32", "128"], answerIndex: 2 },
+                { q: "The term for the speed at which a connection sends data is:", options: ["Upload Speed", "Download Speed", "Latency", "Throughput"], answerIndex: 0 },
+                { q: "Which organization oversees the assignment of domain names and IP addresses?", options: ["ICANN", "W3C", "IEEE", "ISO"], answerIndex: 1 },
+                { q: "What is 'Phishing'?", options: ["Encrypting a hard drive", "Protecting a database", "Scanning for viruses", "Attempting to acquire sensitive information by disguising as a trustworthy entity"], answerIndex: 3 },
+                { q: "Which is an example of an internet telephony application?", options: ["Gmail", "Skype", "Netflix", "Google Docs"], answerIndex: 1 },
+                { q: "What is a 'Packet' in network communication?", options: ["A small unit of data transmitted over a network", "A large block of memory", "A security key", "A type of network interface card"], answerIndex: 0 },
+                { q: "The technology that provides high-speed internet access over standard phone lines is:", options: ["Fiber Optic", "DSL", "Dial-up", "Satellite"], answerIndex: 1 },
+                { q: "Which HTML element is used to insert an image?", options: ["<picture>", "<a>", "<link>", "<img>"], answerIndex: 3 },
+                { q: "What is the term for a user who breaks into computer systems illegally?", options: ["Programmer", "Debugger", "Hacker", "Administrator"], answerIndex: 2 },
+                { q: "Which is a wireless networking standard?", options: ["Wi-Fi", "Ethernet", "FDDI", "Token Ring"], answerIndex: 0 },
+                { q: "The protocol used for secure shell access to a remote computer is:", options: ["Telnet", "SSH", "RDP", "VNC"], answerIndex: 1 },
+                { q: "What is the primary function of a search engine's 'Crawler' or 'Spider'?", options: ["To display advertisements", "To block malware", "To manage user accounts", "To index web pages for searching"], answerIndex: 3 },
+                { q: "Which is a collaborative online platform for creating and editing content?", options: ["Blog", "Forum", "Wiki", "Podcast"], answerIndex: 2 },
+                { q: "The term 'ISP' stands for:", options: ["Internet Service Provider", "International Software Protocol", "Integrated Security Platform", "Internet System Project"], answerIndex: 0 }
+            ],
+            'Unit 06: Database Concepts (DBMS)': [
+                { q: "A collection of related data organized for easy access and management is called a:", options: ["Spreadsheet", "Database", "Word Document", "File System"], answerIndex: 1 },
+                { q: "The full form of DBMS is:", options: ["Digital Base Management System", "Data Block Management Software", "Database Binary Mapping System", "Database Management System"], answerIndex: 3 },
+                { q: "In a relational database, a single row of data is called a:", options: ["Record", "Field", "Attribute", "Table"], answerIndex: 0 },
+                { q: "Which language is used to define the structure of a database, like creating tables?", options: ["DML (Data Manipulation Language)", "TCL (Transaction Control Language)", "DDL (Data Definition Language)", "DCL (Data Control Language)"], answerIndex: 2 },
+                { q: "The column in a table that uniquely identifies each record is the:", options: ["Foreign Key", "Primary Key", "Index", "Composite Key"], answerIndex: 1 },
+                { q: "What is 'Redundancy' in database terms?", options: ["Duplication of data", "Data inconsistency", "Data security", "Data fragmentation"], answerIndex: 0 },
+                { q: "Which type of relationship exists when one record in Table A can relate to many records in Table B?", options: ["One-to-One", "Many-to-Many", "Many-to-One", "One-to-Many"], answerIndex: 3 },
+                { q: "The structure that stores data in rows and columns is called a:", options: ["Form", "Query", "Table", "Report"], answerIndex: 2 },
+                { q: "Which SQL command is used to retrieve data from a database?", options: ["UPDATE", "SELECT", "INSERT", "DELETE"], answerIndex: 1 },
+                { q: "The ability of a database to ensure that data relationships are consistent is called:", options: ["Referential Integrity", "Entity Integrity", "Domain Integrity", "Data Consistency"], answerIndex: 0 },
+                { q: "What does SQL stand for?", options: ["Standard Query Logic", "System Query Language", "Structured Query Logic", "Structured Query Language"], answerIndex: 3 },
+                { q: "A 'Foreign Key' is used to:", options: ["Uniquely identify a record", "Define the data type of a column", "Link two tables together", "Index a column for faster search"], answerIndex: 2 },
+                { q: "Which database object is used to provide a structured way to enter and display data?", options: ["Table", "Form", "Query", "Report"], answerIndex: 1 },
+                { q: "The process of organizing the columns and tables to minimize redundancy is called:", options: ["Normalization", "Indexing", "Clustering", "Aggregation"], answerIndex: 0 },
+                { q: "Which SQL command is used to add new rows of data into a table?", options: ["ADD", "UPDATE", "CREATE", "INSERT INTO"], answerIndex: 3 },
+                { q: "What is a 'Field' in a database table?", options: ["A complete row of data", "A primary key value", "A column representing a specific attribute or data type", "The entire table structure"], answerIndex: 2 },
+                { q: "Which is an example of a popular Relational DBMS (RDBMS)?", options: ["MongoDB", "MySQL", "Cassandra", "Redis"], answerIndex: 1 },
+                { q: "The user interface element that displays the results of a query in a formatted way is a:", options: ["Report", "Form", "Table", "View"], answerIndex: 0 },
+                { q: "Which SQL command is used to change existing data in a table?", options: ["INSERT", "CREATE", "SELECT", "UPDATE"], answerIndex: 3 },
+                { q: "What is a 'Query' in a database?", options: ["A table definition", "A row of data", "A request for data from the database", "A security permission"], answerIndex: 2 },
+                { q: "The ability to execute multiple database operations as a single, indivisible unit is called:", options: ["Concurrency", "Transaction", "Indexing", "Normalization"], answerIndex: 1 },
+                { q: "Which component ensures that only authorized users can access the database?", options: ["Security Management", "Storage Management", "Query Processor", "Backup Utility"], answerIndex: 0 },
+                { q: "What is a 'Data Model'?", options: ["A set of rules for data entry", "The physical storage of data", "A system for data encryption", "A conceptual representation of data structures"], answerIndex: 3 },
+                { q: "Which type of data integrity ensures that a primary key field cannot contain null values?", options: ["Domain Integrity", "Referential Integrity", "Entity Integrity", "User-Defined Integrity"], answerIndex: 2 },
+                { q: "The SQL command used to remove an entire table from the database is:", options: ["DELETE FROM", "DROP TABLE", "REMOVE", "TRUNCATE"], answerIndex: 1 },
+                { q: "A view of the database structure tailored for a specific user is called a:", options: ["Schema", "Record", "Report", "Model"], answerIndex: 0 },
+                { q: "Which is NOT an example of a NoSQL database?", options: ["MongoDB", "Redis", "Cassandra", "Oracle"], answerIndex: 3 },
+                { q: "The process of breaking down a complex table into smaller, well-structured tables is part of:", options: ["Aggregation", "Clustering", "Normalization", "Indexing"], answerIndex: 2 },
+                { q: "What is an 'Index' in a database?", options: ["A data entry form", "A structure that speeds up data retrieval operations", "A type of data backup", "A security permission"], answerIndex: 1 },
+                { q: "The ability of a DBMS to handle concurrent data access by multiple users is called:", options: ["Concurrency Control", "Transaction Management", "Integrity Control", "Normalization"], answerIndex: 0 },
+                { q: "Which SQL clause is used to filter records based on specified conditions?", options: ["GROUP BY", "ORDER BY", "HAVING", "WHERE"], answerIndex: 3 },
+                { q: "What is a 'Data Dictionary'?", options: ["A list of all database users", "A tool for data migration", "A repository of metadata about the database", "A file containing application code"], answerIndex: 2 },
+                { q: "Which database object stores the actual data?", options: ["View", "Table", "Query", "Report"], answerIndex: 1 },
+                { q: "The term for the overall design of the database is:", options: ["Architecture", "Field", "Record", "Instance"], answerIndex: 0 },
+                { q: "Which SQL command is used to delete records from a table?", options: ["REMOVE", "DROP", "TRUNCATE", "DELETE FROM"], answerIndex: 3 },
+                { q: "What is a 'Composite Key'?", options: ["A key used to link to multiple tables", "A key with a unique value", "A primary key made up of two or more fields", "A foreign key"], answerIndex: 2 },
+                { q: "Which is a key characteristic of a flat file database?", options: ["Highly normalized structure", "All data is stored in a single table", "Uses SQL for querying", "Supports complex relationships"], answerIndex: 1 },
+                { q: "The language used to control access to data, like granting permissions, is:", options: ["DCL (Data Control Language)", "DDL (Data Definition Language)", "DML (Data Manipulation Language)", "TCL (Transaction Control Language)"], answerIndex: 0 },
+                { q: "What is the purpose of the GROUP BY clause in SQL?", options: ["To sort the results", "To filter groups of data", "To join multiple tables", "To aggregate data based on common values"], answerIndex: 3 },
+                { q: "Which normalization form ensures that all non-key attributes are dependent on the entire primary key?", options: ["1NF", "2NF (Second Normal Form)", "3NF", "BCNF"], answerIndex: 1 },
+                { q: "What does ACID stand for in the context of database transactions?", options: ["Access, Consistency, Integrity, Durability", "Atomicity, Consistency, Isolation, Durability", "Application, Column, Index, Data", "Archive, Control, Integrity, Definition"], answerIndex: 1 },
+                { q: "The term for a virtual table whose contents are defined by a query is a:", options: ["View", "Report", "Form", "Macro"], answerIndex: 0 },
+                { q: "Which type of database stores data as key-value pairs?", options: ["Relational Database", "Document Database", "Graph Database", "Object-Oriented Database"], answerIndex: 1 },
+                { q: "What is the primary goal of data integrity?", options: ["To speed up queries", "To reduce storage space", "To improve user interface", "To ensure the accuracy and consistency of data"], answerIndex: 3 },
+                { q: "Which SQL clause is used to specify the order of the results?", options: ["WHERE", "GROUP BY", "ORDER BY", "SELECT"], answerIndex: 2 },
+                { q: "The property that ensures that an operation either completes entirely or fails entirely is:", options: ["Atomicity", "Consistency", "Isolation", "Durability"], answerIndex: 0 },
+                { q: "What is a 'Candidate Key'?", options: ["A primary key with null values", "Any column or set of columns that can uniquely identify a row", "A foreign key", "A key that links two views"], answerIndex: 1 },
+                { q: "Which is a non-procedural language for database interaction?", options: ["Java", "C++", "Python", "SQL"], answerIndex: 3 },
+                { q: "The primary purpose of an Entity Relationship Diagram (ERD) is to:", options: ["Generate SQL code automatically", "Define data security protocols", "Visually model the relationship between tables", "Execute database queries"], answerIndex: 2 },
+                { q: "Which is the smallest logical unit of data in a database?", options: ["Field", "Record", "Table", "Database"], answerIndex: 0 }
+            ],
+            'Unit 07: Cyber Security and Ethics': [
+                { q: "What is 'Phishing'?", options: ["A type of computer virus", "A technique to steal personal data using deceptive emails", "A network protocol", "A legitimate software update"], answerIndex: 1 },
+                { q: "The process of converting data into an unreadable form to prevent unauthorized access is:", options: ["Auditing", "Decryption", "Encryption", "Compression"], answerIndex: 2 },
+                { q: "A type of malware that is disguised as legitimate software is called a:", options: ["Trojan Horse", "Worm", "Spyware", "Virus"], answerIndex: 0 },
+                { q: "Which of the following is a security policy that requires at least two types of verification?", options: ["Single Sign-On (SSO)", "Biometrics", "Password Policy", "Multi-Factor Authentication (MFA)"], answerIndex: 3 },
+                { q: "What is a 'Digital Certificate' used for?", options: ["To store user data", "To verify the identity of a website or user", "To encrypt a hard drive", "To block unauthorized access"], answerIndex: 1 },
+                { q: "The ethical principle that protects an individual's right to control information about themselves is:", options: ["Privacy", "Integrity", "Confidentiality", "Availability"], answerIndex: 0 },
+                { q: "Which term describes the attempt to make a machine or network resource unavailable to its intended users?", options: ["Phishing attack", "Brute-force attack", "Denial-of-Service (DoS) attack", "Zero-day attack"], answerIndex: 2 },
+                { q: "What is the purpose of a 'Firewall' in network security?", options: ["To speed up internet traffic", "To clean up disk space", "To compress files", "To monitor and control incoming and outgoing network traffic"], answerIndex: 3 },
+                { q: "A set of moral principles that govern the use of computers is called:", options: ["Cyber Law", "Digital Code", "Computer Ethics", "IT Policy"], answerIndex: 1 },
+                { q: "Which type of attack involves secretly observing an individual's typing to steal passwords?", options: ["Keylogging", "Shoulder Surfing", "Spoofing", "Pharming"], answerIndex: 0 },
+                { q: "What is 'Malware'?", options: ["Legitimate software updates", "Hardware troubleshooting tools", "Software designed to cause damage or gain unauthorized access", "Network diagnostic tools"], answerIndex: 2 },
+                { q: "Which is a method of verifying a user's identity based on a physical trait?", options: ["Password", "Token", "PIN", "Biometrics"], answerIndex: 3 },
+                { q: "The term for software that tracks a user's activity without their knowledge is:", options: ["Adware", "Spyware", "Ransomware", "Trojan"], answerIndex: 1 },
+                { q: "What is the best practice for creating a strong password?", options: ["Using a combination of uppercase, lowercase, numbers, and symbols", "Making it as short as possible", "Using common words and phrases", "Writing it down on a sticky note"], answerIndex: 0 },
+                { q: "Which law protects the intellectual property rights of computer programs?", options: ["Patent Law", "Trademark Law", "Copyright Law", "Contract Law"], answerIndex: 2 },
+                { q: "The process of restoring data after a system failure is called:", options: ["Backup", "Archiving", "Redundancy", "Disaster Recovery"], answerIndex: 3 },
+                { q: "Which type of license allows the user to freely copy, modify, and redistribute the software?", options: ["Shareware", "Proprietary License", "Free and Open Source Software (FOSS)", "Commercial License"], answerIndex: 2 },
+                { q: "What is the primary defense against Ransomware?", options: ["Regular, secure data backups", "Using a strong firewall", "Encrypting all network traffic", "Disabling JavaScript in the browser"], answerIndex: 0 },
+                { q: "The term for the unsolicited bulk transmission of messages over a network is:", options: ["Phishing", "Spoofing", "Spam", "Hacking"], answerIndex: 2 },
+                { q: "Which ethical guideline suggests that users should respect the copyrights of software developers?", options: ["Data Privacy", "Netiquette", "Fair Use", "Software Licensing"], answerIndex: 3 },
+                { q: "What is 'Social Engineering' in security?", options: ["Developing social media applications", "Manipulating people into giving up confidential information", "Analyzing social network data", "Creating strong user passwords"], answerIndex: 1 },
+                { q: "The security principle that ensures information is not altered or destroyed in an unauthorized manner is:", options: ["Confidentiality", "Availability", "Integrity", "Non-Repudiation"], answerIndex: 2 },
+                { q: "What is a 'Vulnerability'?", options: ["A weakness in a system that can be exploited by an attacker", "A type of attack software", "A strong security control", "A user access right"], answerIndex: 0 },
+                { q: "Which is NOT an example of physical security control?", options: ["Security Guards", "Door Locks", "Surveillance Cameras", "Antivirus Software"], answerIndex: 3 },
+                { q: "What is 'Digital Forensics'?", options: ["The process of deleting digital data", "The practice of collecting and analyzing evidence from computing devices", "The development of security software", "The encryption of digital files"], answerIndex: 1 },
+                { q: "The unauthorized practice of modifying software to access features that are normally restricted is:", options: ["Coding", "Debugging", "Cracking", "Patching"], answerIndex: 2 },
+                { q: "Which encryption method uses the same key for both encryption and decryption?", options: ["Symmetric Encryption", "Asymmetric Encryption", "Hashing", "Digital Signature"], answerIndex: 0 },
+                { q: "What is the primary risk of using public Wi-Fi networks?", options: ["Slow connection speeds", "High data usage", "Man-in-the-Middle attacks", "Hardware overheating"], answerIndex: 2 },
+                { q: "The principle that restricts a user's access only to the resources necessary for their job is:", options: ["Separation of Duties", "Least Privilege", "Need-to-Know", "Access Control"], answerIndex: 1 },
+                { q: "What is a 'Patch' in software maintenance?", options: ["A complete new version of software", "A major functional upgrade", "A piece of software designed to fix bugs or security holes", "A software license key"], answerIndex: 2 },
+                { q: "Which ethical issue arises from using data mining to analyze personal consumer habits?", options: ["Privacy Concerns", "Software Piracy", "Hacking", "Netiquette"], answerIndex: 0 },
+                { q: "What is 'Risk Assessment' in security management?", options: ["The process of implementing security controls", "The process of recovering from a security breach", "The continuous monitoring of network traffic", "Identifying, analyzing, and evaluating risks to information assets"], answerIndex: 3 },
+                { q: "The act of pretending to be someone else online to deceive others is:", options: ["Spoofing", "Identity Theft", "Phishing", "Hacking"], answerIndex: 1 },
+                { q: "Which cryptographic concept guarantees that the sender cannot later deny having sent the message?", options: ["Confidentiality", "Integrity", "Non-Repudiation", "Authentication"], answerIndex: 2 },
+                { q: "The term for a policy requiring all users to agree to certain rules before using a network is:", options: ["Acceptable Use Policy", "Security Policy", "Privacy Policy", "Data Retention Policy"], answerIndex: 0 },
+                { q: "What is a 'Rootkit'?", options: ["A software that archives files", "A network monitoring tool", "A hardware component for booting", "A collection of tools designed to hide the presence of malware"], answerIndex: 3 },
+                { q: "Which is a key element of the CIA Triad in security?", options: ["Confidentiality", "Compliance", "Control", "Communication"], answerIndex: 0 },
+                { q: "What is 'Hacking'?", options: ["Writing computer code", "Troubleshooting software errors", "Gaining unauthorized access to a computer system", "Designing computer networks"], answerIndex: 2 },
+                { q: "The illegal use of another person's creative work is called:", options: ["Intellectual Property Theft", "Data Duplication", "System Overload", "Ethical Hacking"], answerIndex: 0 },
+                { q: "Which is the best defense against hardware failure leading to data loss?", options: ["Strong Passwords", "Encryption", "Firewalls", "Redundant Array of Independent Disks (RAID)"], answerIndex: 3 },
+                { q: "What does 'GDPR' primarily relate to?", options: ["Global Digital Pricing Regulation", "Data Protection and Privacy", "Government Disaster Prevention Readiness", "General Device Performance Rating"], answerIndex: 1 },
+                { q: "Which form of attack exploits human psychology rather than technical flaws?", options: ["Buffer Overflow", "Social Engineering", "SQL Injection", "Cross-Site Scripting"], answerIndex: 1 },
+                { q: "The term for a file that contains a self-contained program that can be executed is:", options: ["Executable", "Source Code", "Text File", "Driver"], answerIndex: 0 },
+                { q: "Which is a standard for wireless data encryption?", options: ["WEP", "SSL", "HTTPS", "WPA3"], answerIndex: 3 },
+                { q: "What is the ethical dilemma regarding Artificial Intelligence (AI) algorithms?", options: ["Hardware Limitations", "Algorithmic Bias", "Memory Usage", "Software Licensing"], answerIndex: 1 },
+                { q: "Which is the most effective way to protect sensitive data on a stolen laptop?", options: ["Password Protection", "VPN Usage", "Full Disk Encryption", "Regular Virus Scans"], answerIndex: 2 },
+                { q: "What is 'Two-Factor Authentication'?", options: ["A security process requiring two distinct methods of verification", "Using two passwords for one account", "Logging in from two different devices", "Verifying identity twice in a row"], answerIndex: 0 },
+                { q: "The act of overloading a system with requests to crash it is characteristic of a:", options: ["Phishing attack", "Brute Force attack", "Symmetric attack", "Distributed Denial-of-Service (DDoS) attack"], answerIndex: 3 },
+                { q: "Which term refers to the moral obligation to use computers responsibly?", options: ["Computer Literacy", "Digital Citizenship", "Technical Proficiency", "System Administration"], answerIndex: 1 },
+                { q: "The final and most critical step in a data security incident is:", options: ["Notification to authorities", "Data deletion", "Recovery and Lessons Learned", "Public disclosure"], answerIndex: 2 }
+            ]
+        };
+
+        // --- 2. GLOBAL STATE ---
+        let currentUnit = null;
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let score = 0;
+        let isAnswerLocked = false;
+
+        // --- 3. UTILITY FUNCTIONS ---
+
+        /**
+         * Provides haptic feedback (vibration) if the device supports it.
+         * Used for stress-free, satisfying interaction.
+         */
+        function hapticFeedback(duration = 50) {
+            if (navigator.vibrate) {
+                navigator.vibrate(duration);
+            }
+        }
+
+        /**
+         * Displays a custom modal message instead of using alert().
+         * @param {string} title - The title of the modal.
+         * @param {string} body - The main content of the modal.
+         */
+        function showModal(title, body) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').textContent = body;
+            document.getElementById('modal-message').classList.remove('hidden');
+            document.getElementById('modal-message').classList.add('flex');
+        }
+
+        /**
+         * Hides the custom modal.
+         */
+        function hideModal() {
+            document.getElementById('modal-message').classList.add('hidden');
+            document.getElementById('modal-message').classList.remove('flex');
+        }
+
+        // --- 4. VIEW RENDERING FUNCTIONS ---
+
+        /**
+         * Renders the main Dashboard showing all units.
+         */
+        function renderDashboard() {
+            document.getElementById('app-container').classList.add('fade-in');
+            const unitNames = Object.keys(quizData);
+            let unitCards = unitNames.map((name, index) => {
+                const totalQs = quizData[name].length;
+                return `
+                    <div onclick="startQuiz('${name}')" class="unit-card card-bg p-6 rounded-xl cursor-pointer hover:border-accent-color border border-transparent flex flex-col justify-between h-full">
+                        <div>
+                            <p class="text-sm font-light text-gray-400 mb-1">Unit ${index + 1}</p>
+                            <h2 class="text-xl font-bold mb-4 accent-color">${name}</h2>
+                        </div>
+                        <div class="flex items-center justify-between text-gray-400">
+                            <span class="text-sm">Total Questions: ${totalQs}</span>
+                            <span class="text-lg font-bold text-yellow-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 inline-block transform translate-y-[-1px]">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                </svg>
+                                START
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('content-area').innerHTML = `
+                <div class="card-bg p-6 sm:p-8 rounded-xl fade-in">
+                    <h2 class="text-2xl font-bold mb-6 border-b border-gray-700 pb-3">Select a Unit to Revise</h2>
+                    <div class="grid grid-units gap-6">
+                        ${unitCards}
+                    </div>
+                    <p class="text-xs text-gray-500 mt-6">*Note: This quiz contains the complete ${Object.values(quizData).flat().length} questions extracted from your provided content for final exam revision.</p>
+                </div>
+            `;
+        }
+
+        /**
+         * Renders the Quiz interface.
+         */
+        function renderQuiz() {
+            const unit = quizData[currentUnit];
+            const question = unit[currentQuestionIndex];
+            const totalQuestions = unit.length;
+
+            if (!question) {
+                // If question is undefined, it means the quiz is complete
+                renderResults();
+                return;
+            }
+
+            const progressPercentage = Math.round((currentQuestionIndex / totalQuestions) * 100);
+
+            const optionsHtml = question.options.map((option, index) => `
+                <button
+                    id="option-${index}"
+                    onclick="checkAnswer(${index})"
+                    class="btn-primary w-full text-left py-3 px-4 rounded-lg font-medium mb-3 text-lg transition-all transform hover:scale-[1.01] hover:shadow-xl focus:outline-none"
+                    data-index="${index}"
+                >
+                    <span class="font-bold mr-3">${String.fromCharCode(65 + index)}.</span> ${option}
+                </button>
+            `).join('');
+
+            document.getElementById('content-area').innerHTML = `
+                <div class="card-bg p-6 sm:p-8 rounded-xl fade-in">
+                    <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-4">
+                        <h2 class="text-xl sm:text-2xl font-bold accent-color">${currentUnit}</h2>
+                        <span class="text-lg font-semibold text-yellow-400">${currentQuestionIndex + 1} / ${totalQuestions}</span>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full h-2 bg-gray-700 rounded-full mb-8">
+                        <div class="h-full bg-cyan-500 rounded-full transition-all duration-500" style="width: ${progressPercentage}%;"></div>
+                    </div>
+
+                    <!-- Question Text -->
+                    <p class="text-2xl mb-8 font-semibold leading-relaxed">${question.q}</p>
+
+                    <!-- Options -->
+                    <div id="options-container">
+                        ${optionsHtml}
+                    </div>
+
+                    <!-- Navigation/Feedback -->
+                    <div class="flex justify-between items-center mt-8 pt-4 border-t border-gray-700">
+                        <button onclick="endQuizEarly()" class="text-red-400 hover:text-red-500 transition-colors font-medium">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 inline-block -mt-1 mr-1">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+                            End Quiz
+                        </button>
+
+                        <button id="next-button" onclick="nextQuestion()" class="btn-primary py-2 px-6 rounded-lg text-lg font-bold btn-disabled" disabled>
+                            Next Question
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 inline-block ml-2 -mt-1">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+            // Reset answer lock state for the new question
+            isAnswerLocked = false;
+        }
+
+        /**
+         * Renders the Results page after the quiz is complete.
+         */
+        function renderResults() {
+            const totalQuestions = quizData[currentUnit].length;
+            const percentage = Math.round((score / totalQuestions) * 100);
+            const feedbackText = getFeedbackText(percentage);
+
+            document.getElementById('content-area').innerHTML = `
+                <div class="card-bg p-6 sm:p-8 rounded-xl text-center fade-in">
+                    <h2 class="text-3xl font-bold mb-4 accent-color">Quiz Complete!</h2>
+                    <h3 class="text-2xl text-gray-300 mb-8">${currentUnit} Revision Results</h3>
+
+                    <div class="w-32 h-32 mx-auto mb-8 flex items-center justify-center rounded-full border-8 border-cyan-500 text-3xl font-extrabold text-cyan-500" style="border-color: ${percentage >= 70 ? '#50fa7b' : percentage >= 50 ? '#ffb86c' : '#ff5555'}">
+                        ${percentage}%
+                    </div>
+
+                    <p class="text-5xl font-extrabold mb-2">${score} / ${totalQuestions}</p>
+                    <p class="text-xl text-gray-400 mb-6 font-semibold">${feedbackText}</p>
+
+                    <button onclick="renderDashboard()" class="btn-primary py-3 px-8 rounded-lg text-xl font-bold mt-4 transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 inline-block -mt-1 mr-2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3" />
+                        </svg>
+                        Back to Dashboard
+                    </button>
+                </div>
+            `;
+        }
+
+        /**
+         * Provides encouraging feedback based on the score percentage.
+         * @param {number} percentage - The score percentage.
+         * @returns {string} - The feedback message.
+         */
+        function getFeedbackText(percentage) {
+            if (percentage >= 90) return "Excellent! You have mastered this unit.";
+            if (percentage >= 75) return "Great job! Keep refining your knowledge.";
+            if (percentage >= 50) return "Good effort. Review the weaker areas for a stronger result.";
+            return "Take some time to review the basics. You got this!";
+        }
+
+        // --- 5. QUIZ LOGIC FUNCTIONS ---
+
+        /**
+         * Initializes and starts the quiz for the selected unit.
+         * @param {string} unitName - The name of the unit.
+         */
+        function startQuiz(unitName) {
+            hapticFeedback(100); // Stronger feedback for starting a new section
+            currentUnit = unitName;
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            score = 0;
+            renderQuiz();
+        }
+
+        /**
+         * Checks the selected answer against the correct answer.
+         * @param {number} selectedIndex - The index of the option selected by the user.
+         */
+        function checkAnswer(selectedIndex) {
+            if (isAnswerLocked) {
+                hapticFeedback(20); // Light feedback if they tap an already answered question
+                return;
+            }
+
+            const question = quizData[currentUnit][currentQuestionIndex];
+            const correctIndex = question.answerIndex;
+            const isCorrect = selectedIndex === correctIndex;
+
+            // Haptic Feedback based on outcome
+            hapticFeedback(isCorrect ? 80 : 200);
+
+            // Update score and store answer
+            if (isCorrect) {
+                score++;
+            }
+            userAnswers[currentQuestionIndex] = selectedIndex;
+            isAnswerLocked = true;
+
+            // Apply visual feedback (CSS classes)
+            const options = document.querySelectorAll('#options-container button');
+            options.forEach((btn, index) => {
+                btn.classList.remove('btn-primary', 'hover:scale-[1.01]', 'hover:shadow-xl');
+                btn.classList.add('btn-disabled');
+                btn.disabled = true;
+
+                if (index === correctIndex) {
+                    btn.classList.add('btn-correct');
+                } else if (index === selectedIndex) {
+                    btn.classList.add('btn-incorrect');
+                } else {
+                    btn.style.opacity = '0.3';
+                }
+            });
+
+            // Enable Next button
+            document.getElementById('next-button').classList.remove('btn-disabled');
+            document.getElementById('next-button').disabled = false;
+        }
+
+        /**
+         * Moves to the next question or finishes the quiz.
+         */
+        function nextQuestion() {
+            hapticFeedback(50);
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData[currentUnit].length) {
+                renderQuiz();
+            } else {
+                renderResults();
+            }
+        }
+
+        /**
+         * Ends the current quiz and goes to the result screen.
+         */
+        function endQuizEarly() {
+            showModal("Confirm End Quiz", "Are you sure you want to finish the quiz? Your current score will be finalized.");
+            document.getElementById('modal-message').querySelector('button').onclick = () => {
+                hideModal();
+                renderResults();
+            };
+        }
+
+
+        // --- 6. INITIALIZATION ---
+
+        // Start the application by rendering the dashboard
+        window.onload = renderDashboard;
+    </script>
+</body>
+</html>
